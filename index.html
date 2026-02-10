@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🚀 QR Generátor - Flotila Edition</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+</head>
+<body>
+    <div class="stars"></div>
+    
+    <header>
+        <h1>🚀 QR GENERÁTOR</h1>
+        <h2>⚡ Flotila Edition - Více Admirál Jiřík ⚡</h2>
+    </header>
+
+    <div class="container" style="background: linear-gradient(135deg, rgba(0, 0, 0, 0.7), rgba(178, 34, 34, 0.9), rgba(0, 0, 0, 0.7));">
+        <!-- ROZBALOVACÍ MENU -->
+        <div class="form-group" >
+            <label for="qrTypeSelect">🎯 Vyber typ QR kódu:</label>
+            <select id="qrTypeSelect" class="qr-select">
+                <option value="url">🌐 URL / Web</option>
+                <option value="text">📝 Text</option>
+                <option value="contact">👤 Kontakt (vCard)</option>
+                <option value="wifi">📡 WiFi</option>
+                <option value="email">📧 Email</option>
+                <option value="phone">📞 Telefon</option>
+                <option value="sms">💬 SMS</option>
+            </select>
+        </div>
+
+        <!-- DYNAMICKÝ OBSAH PRO JEDNOTLIVÉ TYPY -->
+        <div id="dynamicContent"></div>
+
+        <!-- TLAČÍTKO GENEROVÁNÍ -->
+        <button id="generateBtn" class="btn-generate">⚡ GENEROVAT QR KÓD</button>
+
+        <!-- NASTAVENÍ QR KÓDU -->
+        <div class="settings-panel">
+            <h3>⚙️ Pokročilá nastavení</h3>
+            <div class="settings-grid">
+                <div class="form-group">
+                    <label for="qrSize">📏 Velikost (px):</label>
+                    <input type="number" id="qrSize" value="400" min="100" max="1000" step="50">
+                </div>
+                <div class="form-group">
+                    <label for="qrCorrection">🛡️ Korekce chyb:</label>
+                    <select id="qrCorrection">
+                        <option value="L">Nízká (7%)</option>
+                        <option value="M">Střední (15%)</option>
+                        <option value="Q">Vysoká (25%)</option>
+                        <option value="H" selected>Maximální (30%)</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="qrDarkColor">🎨 Barva tmavá:</label>
+                    <div class="color-picker">
+                        <input type="color" id="qrDarkColor" value="#000000">
+                        <span class="color-preview" id="darkPreview"></span>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="qrLightColor">🎨 Barva světlá:</label>
+                    <div class="color-picker">
+                        <input type="color" id="qrLightColor" value="#FFFFFF" s>
+                        <span class="color-preview" id="lightPreview"></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- VÝSLEDEK QR KÓDU -->
+        <div id="qrResult" class="qr-result hidden">
+            <h3>✅ QR Kód vygenerován!</h3>
+            <div id="qrCode" class="qr-container"></div>
+            <div class="qr-actions">
+                <button id="downloadBtn" class="btn-download">💾 Stáhnout PNG</button>
+                <button id="copyBtn" class="btn-copy">📋 Kopírovat</button>
+            </div>
+        </div>
+
+        <!-- HISTORIE -->
+        <div class="history-panel">
+            <h3>📚 Historie QR kódů</h3>
+            <button id="clearHistoryBtn" class="btn-clear">🗑️ Smazat vše</button>
+            <div id="historyList" class="history-list"></div>
+        </div>
+    </div>
+
+    <footer>
+        <p>🖖 Vytvořeno pro Více Admirála Jiříka | Hvězdná Flotila 2026</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
